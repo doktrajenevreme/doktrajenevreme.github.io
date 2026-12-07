@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://doktrajenevreme.github.io/sitemap.xml
