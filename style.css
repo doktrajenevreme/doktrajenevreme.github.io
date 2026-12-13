@@ -179,10 +179,36 @@ a:focus-visible { outline: 1px solid var(--paper); outline-offset: 5px; }
   position: relative;
   text-align: center;
   padding: clamp(4rem, 13svh, 8rem) var(--gutter);
-  background: radial-gradient(ellipse at center, transparent 30%, #0d100e4d);
+  isolation: isolate;
+}
+.hero__background, .hero__background::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hero__background {
+  z-index: -1;
+  /* Fotografija i zatamnjenje nestaju zajedno, preko iste pozadine kao predgovor. */
+  mask-image: linear-gradient(to bottom, #000 69%, #000e 78%, #0009 87%, #0002 97%, transparent 100%);
+}
+.hero__background img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+}
+.hero__background::after {
+  content: "";
+  background:
+    linear-gradient(to bottom, #1417144d 0%, #14171463 42%, #14171488 74%, #141714bd 100%),
+    radial-gradient(ellipse at center, #1417146e 4%, #14171424 74%);
 }
 .hero__content { width: 100%; max-width: 75rem; }
-.hero__author { color: var(--muted); }
+.hero__author {
+  color: var(--paper);
+  font-size: clamp(1.05rem, .98rem + .27vw, 1.22rem);
+}
 .hero h1 {
   margin-block: clamp(2.25rem, 6svh, 4.2rem) clamp(1rem, 3svh, 1.85rem);
   font-family: var(--display);
@@ -195,7 +221,11 @@ a:focus-visible { outline: 1px solid var(--paper); outline-offset: 5px; }
 .hero__line {
   font: 500 clamp(.98rem, .91rem + .26vw, 1.18rem)/1.4 var(--accent);
 }
-.hero__cta { margin-top: clamp(1.3rem, 4svh, 2.65rem); }
+.hero__cta {
+  --ring: #a9ad95;
+  --label-bg: #141714b3;
+  margin-top: clamp(1.3rem, 4svh, 2.65rem);
+}
 .scroll-cue {
   position: absolute;
   bottom: clamp(.55rem, 2.5svh, 1.5rem);
@@ -239,6 +269,10 @@ a:focus-visible { outline: 1px solid var(--paper); outline-offset: 5px; }
   height: 1px;
   background: linear-gradient(90deg, transparent, #777d657d, transparent);
 }
+.about { padding-block-start: clamp(2.85rem, 6.3vw, 5.5rem); }
+.feature { padding-block-start: clamp(2.5rem, 5vw, 4.5rem); }
+.about::before, .feature::before { content: none; }
+.hero:focus, .about:focus { outline: none; }
 .section-heading { text-align: center; }
 .about .section-heading {
   max-width: 59ch;
@@ -345,9 +379,17 @@ a:focus-visible { outline: 1px solid var(--paper); outline-offset: 5px; }
 .closing, .site-footer { text-align: center; }
 .closing h2 { max-width: 16ch; margin-inline: auto; }
 .closing > p { max-width: 53ch; margin: 1.9rem auto 1.65rem; font-style: italic; }
-.site-footer { padding-block: 2.4rem 3rem; }
-.site-footer .author { letter-spacing: .16em; }
-.site-footer .author + p { color: var(--muted); font-size: .78em; margin-top: .45rem; }
+.site-footer {
+  padding-block: 2.35rem 2.8rem;
+  background: linear-gradient(to bottom, transparent, #0a0d0a80);
+}
+.site-footer::before {
+  background: linear-gradient(90deg, transparent, #777d6599, transparent);
+}
+.footer-credit {
+  color: var(--muted);
+  font-size: clamp(.8rem, .75rem + .25vw, .95rem);
+}
 .back-top {
   display: inline-grid;
   place-items: center;
@@ -421,6 +463,19 @@ a:focus-visible { outline: 1px solid var(--paper); outline-offset: 5px; }
 }
 
 /* Uže kompozicije i smanjeno kretanje */
+@media (max-width: 40rem) and (orientation: portrait) {
+  .hero h1 {
+    font-size: clamp(2.65rem, 14.75vw, 5.5rem);
+    margin-block-start: clamp(1.65rem, 4.5svh, 2.5rem);
+  }
+}
+
+@media (max-width: 40rem) {
+  .about { padding-inline: clamp(1.75rem, 9vw, 3.25rem); }
+  .about .section-heading { text-align: center; }
+  .about__text { max-width: 38ch; }
+}
+
 @media (max-width: 36rem) {
   body { font-size: 1rem; line-height: 1.48; }
 }

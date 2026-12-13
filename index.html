@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dok traje nevreme — Moran Zloslutić</title>
+  <title>Dok traje nevreme - Moran Zloslutić</title>
   <meta name="description" content="Dok traje nevreme je zbirka četiri horor priče Morana Zloslutića, smeštenih u seosku sredinu prošlog veka. Prva priča, Pastirica, dostupna je u elektronskom izdanju.">
   <meta name="theme-color" content="#141714">
   <link rel="canonical" href="https://doktrajenevreme.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="sr_RS">
-  <meta property="og:title" content="Dok traje nevreme — Moran Zloslutić">
+  <meta property="og:title" content="Dok traje nevreme - Moran Zloslutić">
   <meta property="og:description" content="Dok traje nevreme je zbirka četiri horor priče Morana Zloslutića, smeštenih u seosku sredinu prošlog veka. Prva priča, Pastirica, dostupna je u elektronskom izdanju.">
   <meta property="og:url" content="https://doktrajenevreme.github.io/">
   <meta property="og:image" content="https://doktrajenevreme.github.io/assets/images/pastirica.jpg">
@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="Korica priče Pastirica">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:creator" content="@moranzloslutic">
-  <meta name="twitter:title" content="Dok traje nevreme — Moran Zloslutić">
+  <meta name="twitter:title" content="Dok traje nevreme - Moran Zloslutić">
   <meta name="twitter:description" content="Dok traje nevreme je zbirka četiri horor priče Morana Zloslutića, smeštenih u seosku sredinu prošlog veka. Prva priča, Pastirica, dostupna je u elektronskom izdanju.">
   <meta name="twitter:image" content="https://doktrajenevreme.github.io/assets/images/pastirica.jpg">
   <meta name="twitter:image:alt" content="Korica priče Pastirica">
@@ -32,6 +32,10 @@
 <body>
   <main>
     <section class="hero" id="vrh" aria-labelledby="naslov" tabindex="-1">
+      <picture class="hero__background" aria-hidden="true">
+        <source media="(max-width: 40rem) and (orientation: portrait)" srcset="assets/images/hero-bg-mobile.webp">
+        <img src="assets/images/hero-bg.webp" width="1920" height="1280" alt="" fetchpriority="high">
+      </picture>
       <div class="hero__content">
         <p class="hero__author author">MORAN ZLOSLUTIĆ</p>
         <h1 id="naslov"><span>DOK TRAJE</span> <span>NEVREME</span></h1>
@@ -116,10 +120,7 @@
   </main>
 
   <footer class="site-footer">
-    <div data-reveal>
-      <p class="author">MORAN ZLOSLUTIĆ</p>
-      <p>Sva prava zadržana.</p>
-    </div>
+    <p class="footer-credit" data-reveal>© Moran Zloslutić. Sva prava zadržana.</p>
     <a class="back-top" href="#vrh" aria-label="Nazad na vrh"><span aria-hidden="true"></span></a>
   </footer>
 </body>
